@@ -4,6 +4,12 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Secrets & Environment Files ###
+creds.md
+*.env
+.env
+.env.*.local
+
 ### STS ###
 .apt_generated
 .classpath
