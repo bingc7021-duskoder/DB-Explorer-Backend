@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:}
+    username: ${SPRING_DATASOURCE_USERNAME:}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 300000
+      connection-timeout: 20000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+  redis:
+    host: ${SPRING_REDIS_HOST:localhost}
+    port: ${SPRING_REDIS_PORT:6379}
+    password: ${SPRING_REDIS_PASSWORD:}
+    timeout: 3000ms
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
+
+app:
+  db:
+    stored-function-name: ${STORED_FUNCTION_NAME:get_database_schema}
+  cache:
+    redis-key: ${REDIS_CACHE_KEY:app:database_schema}
+    ttl-seconds: ${REDIS_CACHE_TTL:3600}
+  startup:
+    fetch-on-startup: ${FETCH_ON_STARTUP:true}
+  notification:
+    enabled: ${NOTIFICATION_ENABLED:true}
+    channel-name: ${NOTIFICATION_CHANNEL:schema_changed}
+    debounce-ms: ${NOTIFICATION_DEBOUNCE_MS:1000}
+    reconnect-interval-ms: ${NOTIFICATION_RECONNECT_MS:5000}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models}
+    model: ${GEMINI_MODEL:gemini-3.6-flash}
+    timeout-ms: ${GEMINI_TIMEOUT_MS:45000}
+    instruction-path: ${GEMINI_INSTRUCTION_PATH:classpath:instruction.md}
+
+server:
+  port: ${SERVER_PORT:8080}
